@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:;" />
+  <title>Legends of Wpierdol — Launcher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ░░ CUSTOM TITLEBAR ░░ -->
+  <div class="titlebar" id="titlebar">
+    <span class="titlebar-title">
+      <span class="titlebar-icon">⚔</span>
+      Legends of Wpierdol &mdash; Launcher
+    </span>
+    <div class="titlebar-controls">
+      <button class="tb-btn" id="btn-minimize" aria-label="Minimalizuj">─</button>
+      <button class="tb-btn tb-btn-close" id="btn-close" aria-label="Zamknij">✕</button>
+    </div>
+  </div>
+
+  <!-- ░░ LOADING OVERLAY ░░ -->
+  <div id="loading-overlay">
+    <div class="lo-title">MSLG STUDIOS</div>
+    <div class="lo-sub">Legends of Wpierdol</div>
+    <div class="lo-bar-wrap"><div class="lo-bar-fill" id="lo-bar"></div></div>
+    <div class="lo-text" id="lo-text">URUCHAMIANIE LAUNCHERA...</div>
+  </div>
+
+  <!-- ░░ MAIN APP ░░ -->
+  <div class="app" id="app" style="display:none;">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">MSLG<br/>STUDIOS</div>
+      <nav class="sidebar-nav">
+        <button class="snav-btn active" data-view="main">⚔ Gra</button>
+        <button class="snav-btn" data-view="changelog">📋 Changelog</button>
+        <button class="snav-btn" data-view="settings">⚙ Ustawienia</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="link-btn" id="btn-github">GitHub ↗</button>
+        <button class="link-btn" id="btn-releases">Releases ↗</button>
+      </div>
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- ── VIEW: MAIN ── -->
+      <section class="view active" id="view-main">
+
+        <!-- game banner -->
+        <div class="game-banner">
+          <div class="game-banner-text">
+            <h1 class="game-title">Legends of<br/><span>Wpierdol</span></h1>
+            <p class="game-subtitle">Terminalowa gra RPG · Turn-Based Combat · C++</p>
+          </div>
+          <div class="game-banner-version" id="banner-version"></div>
+        </div>
+
+        <!-- UPDATE NOTICE -->
+        <div class="update-notice win-window" id="update-notice" style="display:none;">
+          <div class="win-titlebar">
+            <span>⚡ update_available.exe</span>
+            <div class="win-dots"><div class="win-dot"></div></div>
+          </div>
+          <div class="win-body">
+            <p class="update-text">Dostępna jest nowa wersja gry! <strong id="update-version"></strong></p>
+            <div class="update-buttons">
+              <button class="btn btn-primary" id="btn-do-update">Zainstaluj aktualizację</button>
+              <button class="btn btn-secondary" id="btn-skip-update">Pozostań na aktualnej wersji</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INSTALL PANEL (shown when not installed) -->
+        <div class="win-window" id="install-panel" style="display:none;">
+          <div class="win-titlebar">
+            <span>📁 install.exe</span>
+            <div class="win-dots"><div class="win-dot"></div></div>
+          </div>
+          <div class="win-body">
+            <p class="install-welcome">Witamy w kliencie Legends of Wpierdol!<br/>
+            Wygląda na to, że gra nie jest zainstalowana — gdzie mamy ją zainstalować?</p>
+
+            <div class="path-row">
+              <input class="path-input" id="install-path" type="text" value="C:\Games\LegendsOfWpierdol" spellcheck="false" />
+              <button class="btn btn-secondary" id="btn-browse">Przeglądaj...</button>
+            </div>
+
+            <div class="install-actions">
+              <button class="btn btn-primary" id="btn-install">Zainstaluj grę</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <button class="link-btn" id="btn-existing">
+              Zainstalowałeś już grę? Wskaż istniejącą instalację...
+            </button>
+          </div>
+        </div>
+
+        <!-- PROGRESS BAR (during install/update) -->
+        <div class="win-window" id="progress-panel" style="display:none;">
+          <div class="win-titlebar">
+            <span id="progress-title">📥 pobieranie...</span>
+            <div class="win-dots"><div class="win-dot"></div></div>
+          </div>
+          <div class="win-body">
+            <div class="progress-stage" id="progress-stage">Przygotowywanie...</div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-pct" id="progress-pct">0%</div>
+          </div>
+        </div>
+
+        <!-- PLAY BUTTON (shown when installed) -->
+        <div class="play-section" id="play-section" style="display:none;">
+          <button class="btn btn-play" id="btn-play">
+            <span class="play-icon">▶</span>
+            GRAJ
+          </button>
+          <div class="play-info" id="play-info"></div>
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-box" id="error-box" style="display:none;"></div>
+
+      </section>
+
+      <!-- ── VIEW: CHANGELOG ── -->
+      <section class="view" id="view-changelog">
+        <h2 class="view-title">// changelog.txt</h2>
+        <div class="win-window">
+          <div class="win-titlebar">
+            <span>📋 changelog.txt</span>
+            <div class="win-dots"><div class="win-dot"></div></div>
+          </div>
+          <div class="win-body">
+            <pre class="changelog-content" id="changelog-content">Brak danych o changelogu.
+Zainstaluj grę, aby zobaczyć changelog.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VIEW: SETTINGS ── -->
+      <section class="view" id="view-settings">
+        <h2 class="view-title">// ustawienia</h2>
+        <div class="win-window">
+          <div class="win-titlebar">
+            <span>⚙ settings.exe</span>
+            <div class="win-dots"><div class="win-dot"></div></div>
+          </div>
+          <div class="win-body">
+            <div class="settings-row">
+              <span class="settings-label">Ścieżka instalacji:</span>
+              <span class="settings-value" id="settings-path">—</span>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Zainstalowana wersja:</span>
+              <span class="settings-value" id="settings-version">—</span>
+            </div>
+            <div class="settings-row">
+              <span class="settings-label">Architektura CPU:</span>
+              <span class="settings-value" id="settings-arch">—</span>
+            </div>
+            <div class="settings-actions">
+              <button class="btn btn-secondary" id="btn-change-path">Zmień ścieżkę instalacji</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
